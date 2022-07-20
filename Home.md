@@ -8,7 +8,7 @@
   - [Add Cordova SDK to your app ](#qs-add-sdk)
 - [Integrate and Initialize the Trackier SDK](#qs-implement-trackier-sdk)
   - [Retrieve your dev key](#qs-retrieve-dev-key)
-  - [Initialize the SDK](#qs-initialize-trackier-sdk)
+  - [Initialize the SDK into your app](#qs-initialize-trackier-sdk)
 - [Events Tracking](#qs-track-event)
   - [Retrieve Event Id from dashboard](#qs-retrieve-event-id)
   - [Built-in Events](#qs-built-in)
@@ -51,7 +51,7 @@ Screenshot[1]
 
 #### <a id="qs-initialize-trackier-sdk"></a>Integrate the Trackier SDK in the Cordova Application.
 
-#### Integrate the SDK into your app:
+#### Initialize the SDK into your app:
 
 The Trackier SDK automatically registers with the Cordova events deviceready, resume and pause.
 
