@@ -23,9 +23,9 @@
 
 ## <a id="qs-add-trackier-sdk"></a>Quick start guide
 
-We have created a example app for the flutter sdk integration. 
+We have created a example app for the cordova sdk integration. 
 
-Please check the [Example](https://github.com/trackier/flutter-sdk/tree/master/example) directory for know to how the `Trackier SDK` can be integrated.
+Please check the [Example](https://github.com/trackier/cordova_sdk/tree/main/example-ionic-app) directory for know to how the `Trackier SDK` can be integrated.
 
 ### <a id="qs-add-sdk"></a>Add Cordova SDK to your app
 
