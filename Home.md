@@ -14,11 +14,6 @@
   - [Built-in Events](#qs-built-in)
   - [Customs Events](#qs-customs-events)
   - [Revenue Event Tracking](#qs-track-event-with-currencey)
-  - [Pass the custom params in events](#qs-add-custom-parms-event)
-  - [Passing User Data to SDK](#qs-add-user-data) 
-  - [Passing Additional Data](#qs-add-additional-data)
-- [Track Uninstall](#qs-track-uninstall-android)
-- [SDK Signing](#qs-sdk-signing)
 - [Proguard Settings](#qs-progaurd-trackier-sdk)
 
 ## <a id="qs-add-trackier-sdk"></a>Quick start guide
@@ -227,6 +222,11 @@ export class Tab3Page {
 }
 
 ```
+Below are the screenshot of customs events calling 
+
+Screenshot[6]
+
+<img width="1000" alt="Screenshot 2022-07-20 at 5 46 44 PM" src="https://user-images.githubusercontent.com/16884982/179979818-68bf10ea-d216-4fea-bd4e-93ab2fbe18e7.png">
 
 
 ### <a id="qs-track-event-with-currencey"></a>Revenue Event Tracking
@@ -263,6 +263,13 @@ export class Tab3Page {
 }
 
 ```
+
+Below are the screenshot of example of revenue events 
+
+Screenshot[7]
+
+<img width="1000" alt="Screenshot 2022-07-20 at 5 44 15 PM" src="https://user-images.githubusercontent.com/16884982/179979416-bafcfbe6-80f1-48e9-910e-1d64ecbf8607.png">
+
     
     
 ## <a id="qs-progaurd-trackier-sdk"></a>Proguard Settings 
