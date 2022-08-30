@@ -133,7 +133,7 @@ You can use directly to track those events. Just need to implements events in th
 
 Screenshot[3]
 
-<img width="1000" alt="Screenshot 2022-08-30 at 5 00 07 PM" src="https://user-images.githubusercontent.com/16884982/187426023-a16af54c-8790-49d8-a2d9-9cc8fa939b45.png">
+<img width="1000" alt="Screenshot 2022-06-10 at 1 23 01 PM" src="https://user-images.githubusercontent.com/16884982/173018185-3356c117-8b9f-46d1-bfd5-c41653f9ac9e.png">
 
 ### Example code for calling Built-in events
 
@@ -187,7 +187,7 @@ Below are the screenshot of following example
 
 Screenshot[4]
 
-<img width="1000" alt="Screenshot 2022-07-20 at 5 27 54 PM" src="https://user-images.githubusercontent.com/16884982/179976242-949d1535-4fdd-4037-9ff8-780e5b2f6bf8.png">
+<img width="1000" alt="Screenshot 2022-08-30 at 5 00 07 PM" src="https://user-images.githubusercontent.com/16884982/187426023-a16af54c-8790-49d8-a2d9-9cc8fa939b45.png">
 
 #### <a id="qs-customs-events"></a> **Customs Events** - 
 
@@ -242,8 +242,7 @@ Below are the screenshot of customs events calling
 
 Screenshot[6]
 
-<img width="1000" alt="Screenshot 2022-07-20 at 5 46 44 PM" src="https://user-images.githubusercontent.com/16884982/179979818-68bf10ea-d216-4fea-bd4e-93ab2fbe18e7.png">
-
+<img width="1000" alt="Screenshot 2022-08-30 at 5 19 44 PM" src="https://user-images.githubusercontent.com/16884982/187429282-a1225ecd-dda9-4dcb-89e0-0fb6a7800457.png">
 
 ### <a id="qs-track-event-with-currencey"></a>Revenue Event Tracking
 
