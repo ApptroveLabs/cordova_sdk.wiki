@@ -30,21 +30,30 @@ Basic integration First, download the library from npm:
 
 In case you are using Ionic Native, Please follow the below steps for integration:-
 
-* First, install the the trackier cordova sdk by run the below commands in Terminal/Cmd
+* First, install the the trackier cordova sdk by run the below commands in Terminal/Cmd.
     
   $ npm install trackier/cordova_sdk
 
-* Second, you need to add the awesome cordova plugins by run the below commands in Terminal/Cmd
+* Second, you need to add the awesome cordova plugins by run the below commands in Terminal/Cmd.
      
-   $ npm install @awesome-cordova-plugins
+  $ npm install @awesome-cordova-plugins
 
-* Third, Add the trackier folder in the the `@awesome-cordova-plugins` which is located in the `node_modules`
+* Third, run the below commands in Terminal/Cmd.
 
+  $ ionic cap sync
 
+* After follow all the above steps, Please add the trackier folder in the the `@awesome-cordova-plugins` which is located in the `node_modules`. 
 
+You can downloads the trackier by the below links.
+
+Link - https://github.com/trackier/cordova_sdk/tree/main/ionic-native/trackier
+
+Please check the below screenshots for the reference.
+
+<img width="345" alt="Screenshot 2022-08-31 at 1 05 01 AM" src="https://user-images.githubusercontent.com/16884982/187527379-177beea0-b5ab-4dcb-a4fe-8e6ff1e77a7d.png">
+
+Your node_modules looks similar like above screenshots.
  
-$ ionic cap sync
-
 
 ### <a id="qs-implement-trackier-sdk"></a>Integrate and Initialize the Trackier SDK
 
@@ -80,21 +89,29 @@ Depending on whether you build your app for testing or for production, you must 
 In your index.js file after you have received the deviceready event, add the following code to initialize the Trackier SDK:
 
 ```js 
-export class Tab2Page {
+import { Component } from '@angular/core';
+import { TrackierCordovaPlugin, TrackierConfig, TrackierEnvironment, TrackierEvent } from '@awesome-cordova-plugins/trackier/ngx';
 
-constructor(public photoService: PhotoService, public actionSheetController: ActionSheetController, private trackierCordovaPlugin:TrackierCordovaPlugin) {}
+@Component({
+  selector: 'app-tab1',
+  templateUrl: 'tab1.page.html',
+  styleUrls: ['tab1.page.scss']
+})
+export class Tab1Page {
+
+  constructor(private trackierCordovaPlugin:TrackierCordovaPlugin) {}
 
   async ngOnInit() {
-    await this.photoService.loadSaved();
+    const myDecimal: number = 17.5;
+    // await this.photoService.loadSaved();
 
-    /*While Initializing the Sdk, You need to pass the three parameter in the TrackierSDKConfig.
-         * In first argument, you need to pass the Trackier SDK api key
-         * In second argument, you need to pass the environment which can be either "development", "production" or "testing". */
+    /* While Initializing the Sdk, You need to pass the three parameter in the TrackierSDKConfig.
+     * In first argument, you need to pass the Trackier SDK api key
+     * In second argument, you need to pass the environment which can be either "development", "production" or "testing". */
 
-    var key = "xxxx-xx-4505-bc8b-xx";//Please pass your Development key here.
+    var key = "0455721b-XXXX-XXXXX-596d818d910a";//Please pass your Development key here.
     var trackierConfig = new TrackierConfig(key,TrackierEnvironment.Development);
     this.trackierCordovaPlugin.initializeSDK(trackierConfig);
-
   }
 }
 
@@ -104,7 +121,8 @@ Also, you can the screenshot of example below:-
 
 Screenshot[2]
 
-<img width="1000" alt="Screenshot 2022-07-20 at 5 26 17 PM" src="https://user-images.githubusercontent.com/16884982/179975981-7528b5b0-759f-4f0b-96d2-2c93953baef8.png">
+<img width="1000" alt="Screenshot 2022-08-31 at 1 01 45 AM" src="https://user-images.githubusercontent.com/16884982/187526812-7eadaee0-8610-4e88-8f66-621d7adc8c34.png">
+
 
 In case you are using ionic native application:
 
