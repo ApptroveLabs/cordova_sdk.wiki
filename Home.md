@@ -7,7 +7,7 @@
 - [Quick start guide](#qs-add-trackier-sdk)
   - [Add Cordova SDK to your app ](#qs-add-sdk)
 - [Integrate and Initialize the Trackier SDK](#qs-implement-trackier-sdk)
-  - [Retrieve your dev key](#qs-retrieve-dev-key)
+  - [Retrieve your sdk key](#qs-retrieve-sdk-key)
   - [Initialize the SDK into your app](#qs-initialize-trackier-sdk)
 - [Events Tracking](#qs-track-event)
   - [Retrieve Event Id from dashboard](#qs-retrieve-event-id)
@@ -32,7 +32,7 @@ In case you are using Ionic Native, you can add our SDK from ionic-native repo:
 
 ### <a id="qs-implement-trackier-sdk"></a>Integrate and Initialize the Trackier SDK
 
-### <a id="qs-retrieve-dev-key"></a>Retrieve your sdk key
+### <a id="qs-retrieve-sdk-key"></a>Retrieve your sdk key
 
 For initialising the Trackier SDk. First, We need to generate the Sdk key from the Trackier MMP panel.
 
@@ -133,38 +133,48 @@ You can use directly to track those events. Just need to implements events in th
 
 Screenshot[3]
 
-<img width="1000" alt="Screenshot 2022-06-10 at 1 23 01 PM" src="https://user-images.githubusercontent.com/16884982/173018185-3356c117-8b9f-46d1-bfd5-c41653f9ac9e.png">
+<img width="1000" alt="Screenshot 2022-08-30 at 5 00 07 PM" src="https://user-images.githubusercontent.com/16884982/187426023-a16af54c-8790-49d8-a2d9-9cc8fa939b45.png">
 
 ### Example code for calling Built-in events
 
 ```js
-  export class Tab3Page {
+
+import { Component } from '@angular/core';
+import { TrackierCordovaPlugin, TrackierConfig, TrackierEnvironment, TrackierEvent } from '@awesome-cordova-plugins/trackier/ngx';
+
+@Component({
+  selector: 'app-tab3',
+  templateUrl: 'tab3.page.html',
+  styleUrls: ['tab3.page.scss']
+})
+export class Tab3Page {
 
   constructor(private trackierCordovaPlugin:TrackierCordovaPlugin) {}
 
-/*
- * Event Tracking
-  <------------->
- * The below code is the example to pass a event to the Trackier SDK.
- * This event requires only 1 Parameter which is the Event ID.
- * Below are the example of built-in events function calling
- * The arguments - "sEQWVHGThl" passed in the Trackier event class is Events id
- */
   async ngOnInit() {
-    var trackierEvent = new TrackierEvent("sEQWVHGThl");
+    // Below are the example of built-in events function calling
+    // The arguments - "1CFfUn3xEY" passed in the Trackier event class is Events id
+    var trackierEvent = new TrackierEvent("1CFfUn3xEY");
 
-  /*Below are the function for the adding the extra data,
-    You can add the extra data like login details of user or anything you need.
-    We have 10 params to add data, Below 5 are mentioned*/
+   /* Below are the function for the adding the extra data,
+      You can add the extra data like login details of user or anything you need.
+      We have 10 params to add data, Below 5 are mentioned */
     trackierEvent.setParam1("Param 1");
     trackierEvent.setParam2("Param 2");
     trackierEvent.setParam3("Param 3");
     trackierEvent.setParam4("Param 4");
     trackierEvent.setParam5("Param 5");
+    trackierEvent.setCouponCode("TestCode");
+    this.trackierCordovaPlugin.setUserId("TesUserId");
+    this.trackierCordovaPlugin.setUserName("Test");
+    this.trackierCordovaPlugin.setUserPhone("8130XXX721");
+    this.trackierCordovaPlugin.setUserEmail("abc@gmail.com");
     this.trackierCordovaPlugin.trackEvent(trackierEvent);
   }
-  
+
 }
+
+  
 
 ```
 Note:- Argument in Trackier event class is event Id.
@@ -192,33 +202,39 @@ Screenshot[5]
 #### Example code for calling Customs Events.
 
 ```js
+import { Component } from '@angular/core';
+import { TrackierCordovaPlugin, TrackierConfig, TrackierEnvironment, TrackierEvent } from '@awesome-cordova-plugins/trackier/ngx';
 
+@Component({
+  selector: 'app-tab3',
+  templateUrl: 'tab3.page.html',
+  styleUrls: ['tab3.page.scss']
+})
 export class Tab3Page {
 
   constructor(private trackierCordovaPlugin:TrackierCordovaPlugin) {}
 
-/*
- * Event Tracking
-  <------------->
- * The below code is the example to pass a event to the Trackier SDK.
- * This event requires only 1 Parameter which is the Event ID.
- * Below are the example of built-in events function calling
- * The arguments - "sEMWSCTXeu" passed in the Trackier event class is Events id
- */
   async ngOnInit() {
-    var trackierEvent = new TrackierEvent("sEMWSCTXeu"); //Pass your eventid here
+    // Below are the example of customs events function calling
+    // The arguments - "1CFfUn3xEY" passed in the Trackier event class is Events id
+    var trackierEvent = new TrackierEvent("1CFfUn3xEY");
 
-  /*Below are the function for the adding the extra data,
-    You can add the extra data like login details of user or anything you need.
-    We have 10 params to add data, Below 5 are mentioned*/
+   /* Below are the function for the adding the extra data,
+      You can add the extra data like login details of user or anything you need.
+      We have 10 params to add data, Below 5 are mentioned */
     trackierEvent.setParam1("Param 1");
     trackierEvent.setParam2("Param 2");
     trackierEvent.setParam3("Param 3");
     trackierEvent.setParam4("Param 4");
     trackierEvent.setParam5("Param 5");
+    trackierEvent.setCouponCode("TestCode");
+    this.trackierCordovaPlugin.setUserId("TesUserId");
+    this.trackierCordovaPlugin.setUserName("Test");
+    this.trackierCordovaPlugin.setUserPhone("8130XXX721");
+    this.trackierCordovaPlugin.setUserEmail("abc@gmail.com");
     this.trackierCordovaPlugin.trackEvent(trackierEvent);
   }
-  
+
 }
 
 ```
@@ -290,5 +306,3 @@ If your app is using proguard then add these lines to the proguard config file
   }
   -keep public class com.android.installreferrer.** { *; }
 ```
-
-    
