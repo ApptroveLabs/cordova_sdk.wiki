@@ -31,8 +31,11 @@ Basic integration First, download the library from npm:
 In case you are using Ionic Native, Please follow the below steps for integration:-
 
 * First, install the the trackier cordova sdk by run the below commands in Terminal/Cmd.
-    
-  $ npm install trackier/cordova_sdk
+
+```
+$ npm install trackier/cordova_sdk
+
+```
 
 * Second, you need to add the awesome cordova plugins by run the below commands in Terminal/Cmd.
      
