@@ -30,24 +30,26 @@ Basic integration First, download the library from npm:
 
 In case you are using Ionic Native, Please follow the below steps for integration:-
 
-* First, install the the trackier cordova sdk by run the below commands in Terminal/Cmd.
+1. Install the the trackier cordova sdk by run the below commands in Terminal/Cmd.
 
 ```
 $ npm install trackier/cordova_sdk
-
 ```
 
-* Second, you need to add the awesome cordova plugins by run the below commands in Terminal/Cmd.
-     
-  $ npm install @awesome-cordova-plugins
+2. You need to add the awesome cordova plugins by run the below commands in Terminal/Cmd.
 
-* Third, run the below commands in Terminal/Cmd.
+```
+$ npm install @awesome-cordova-plugins
+```
 
-  $ ionic cap sync
+3. Run the below commands in Terminal/Cmd.
+```
+$ ionic cap sync
+```
 
-* After follow all the above steps, Please add the trackier folder in the the `@awesome-cordova-plugins` which is located in the `node_modules`. 
+After following all the above steps, Please add the trackier folder in the the `@awesome-cordova-plugins` which is located in the `node_modules`. 
 
-You can downloads the trackier by the below links.
+You can downloads the trackier by the click on below link.
 
 Link - https://github.com/trackier/cordova_sdk/tree/main/ionic-native/trackier
 
@@ -100,13 +102,12 @@ import { TrackierCordovaPlugin, TrackierConfig, TrackierEnvironment, TrackierEve
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss']
 })
+
 export class Tab1Page {
 
   constructor(private trackierCordovaPlugin:TrackierCordovaPlugin) {}
 
   async ngOnInit() {
-    const myDecimal: number = 17.5;
-    // await this.photoService.loadSaved();
 
     /* While Initializing the Sdk, You need to pass the three parameter in the TrackierSDKConfig.
      * In first argument, you need to pass the Trackier SDK api key
@@ -137,9 +138,7 @@ In case you are using ionic native application:
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouteReuseStrategy } from '@angular/router';
-
 import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { TrackierCordovaPlugin} from '@ionic-native/trackier-cordova-plugin/ngx';
@@ -184,18 +183,20 @@ import { TrackierCordovaPlugin, TrackierConfig, TrackierEnvironment, TrackierEve
   templateUrl: 'tab3.page.html',
   styleUrls: ['tab3.page.scss']
 })
+
 export class Tab3Page {
 
   constructor(private trackierCordovaPlugin:TrackierCordovaPlugin) {}
 
   async ngOnInit() {
+
     // Below are the example of built-in events function calling
     // The arguments - "1CFfUn3xEY" passed in the Trackier event class is Events id
     var trackierEvent = new TrackierEvent("1CFfUn3xEY");
 
-   /* Below are the function for the adding the extra data,
-      You can add the extra data like login details of user or anything you need.
-      We have 10 params to add data, Below 5 are mentioned */
+  /* Below are the function for the adding the extra data,
+     You can add the extra data like login details of user or anything you need.
+     We have 10 params to add data, Below 5 are mentioned */
     trackierEvent.setParam1("Param 1");
     trackierEvent.setParam2("Param 2");
     trackierEvent.setParam3("Param 3");
@@ -247,6 +248,7 @@ import { TrackierCordovaPlugin, TrackierConfig, TrackierEnvironment, TrackierEve
   templateUrl: 'tab3.page.html',
   styleUrls: ['tab3.page.scss']
 })
+
 export class Tab3Page {
 
   constructor(private trackierCordovaPlugin:TrackierCordovaPlugin) {}
@@ -256,9 +258,9 @@ export class Tab3Page {
     // The arguments - "1CFfUn3xEY" passed in the Trackier event class is Events id
     var trackierEvent = new TrackierEvent("1CFfUn3xEY");
 
-   /* Below are the function for the adding the extra data,
-      You can add the extra data like login details of user or anything you need.
-      We have 10 params to add data, Below 5 are mentioned */
+ /* Below are the function for the adding the extra data,
+    You can add the extra data like login details of user or anything you need.
+    We have 10 params to add data, Below 5 are mentioned */
     trackierEvent.setParam1("Param 1");
     trackierEvent.setParam2("Param 2");
     trackierEvent.setParam3("Param 3");
@@ -287,31 +289,38 @@ Trackier allow user to pass the revenue data which is generated from the app thr
 
 ```js
 
+import { Component } from '@angular/core';
+import { TrackierCordovaPlugin, TrackierConfig, TrackierEnvironment, TrackierEvent } from '@awesome-cordova-plugins/trackier/ngx';
+
+@Component({
+  selector: 'app-tab3',
+  templateUrl: 'tab3.page.html',
+  styleUrls: ['tab3.page.scss']
+})
+
 export class Tab3Page {
 
   constructor(private trackierCordovaPlugin:TrackierCordovaPlugin) {}
 
-/*
- * Event Tracking
-  <------------->
- * The below code is the example to pass a event to the Trackier SDK.
- * This event requires only 1 Parameter which is the Event ID.
- * Below are the example of built-in events function calling
- * The arguments - "sEQWVHGThl" passed in the Trackier event class is Events id
- */
   async ngOnInit() {
-    var trackierEvent = new TrackierEvent("sEQWVHGThl"); //Pass your eventid here
+    // Below are the example of customs events function calling
+    // The arguments - "1CFfUn3xEY" passed in the Trackier event class is Events id
+    var trackierEvent = new TrackierEvent("1CFfUn3xEY");
 
-  /*Below are the function for the adding the extra data,
+ /* Below are the function for the adding the extra data,
     You can add the extra data like login details of user or anything you need.
-    We have 10 params to add data, Below 5 are mentioned*/
-    trackierEvent.setParam1("XXXXXX");
-    trackierEvent.setParam2("kkkkkkk");
-    trackierEvent.setRevenue(2.5);//Pass your generated revenue here.
-    trackierEvent.setCurrency("USD");//Pass your currency here.
-    TrackierSDK.trackEvent(trackierEvent);
+    We have 10 params to add data, Below 5 are mentioned */
+    trackierEvent.setParam1("Param 1");
+    trackierEvent.setParam2("Param 2");
+    trackierEvent.setParam3("Param 3");
+    trackierEvent.setParam4("Param 4");
+    trackierEvent.setParam5("Param 5");
+    trackierEvent.setCouponCode("TestCode");
+    trackierEvent.revenue(10.0);
+    trackierEvent.currency("INR");
+    this.trackierCordovaPlugin.trackEvent(trackierEvent);
   }
-  
+
 }
 
 ```
@@ -322,8 +331,7 @@ Screenshot[7]
 
 <img width="1000" alt="Screenshot 2022-07-20 at 5 44 15 PM" src="https://user-images.githubusercontent.com/16884982/179979416-bafcfbe6-80f1-48e9-910e-1d64ecbf8607.png">
 
-    
-    
+        
 ## <a id="qs-progaurd-trackier-sdk"></a>Proguard Settings 
 
 If your app is using proguard then add these lines to the proguard config file 
