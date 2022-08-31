@@ -62,16 +62,16 @@ Your node_modules looks similar like above screenshots.
 
 ### <a id="qs-implement-trackier-sdk"></a>Integrate and Initialize the Trackier SDK
 
-### <a id="qs-retrieve-sdk-key"></a>Retrieve your sdk key
+### <a id="qs-retrieve-sdk-key"></a>Retrieve your SDK key
 
 For initialising the Trackier SDk. First, We need to generate the Sdk key from the Trackier MMP panel.
 
-Following below are the steps to retrieve the development key:-
+Following below are the steps to retrieve your SDK key:-
 
-- Login your Trackier Panel
-- Select your application and click on Action button and login as
-- In the Dashboard, Click on the` SDK Integration` option on the left side of panel. 
-- under on the SDK Integration, You will be get the SDK Key.
+1.Login to your Trackier MMP account.
+2.Select the application from dashboard which you want to get the app token for.
+3.Go to SDK Integration via the left side navigation menu.
+4.Copy the SDK Key there to be used as the "app_token".
 
 After follow all steps, Your SDK key look like the below screenshot
 
@@ -93,7 +93,8 @@ Depending on whether you build your app for testing or for production, you must 
 
 In your index.js file after you have received the deviceready event, add the following code to initialize the Trackier SDK:
 
-```js 
+```js
+ 
 import { Component } from '@angular/core';
 import { TrackierCordovaPlugin, TrackierConfig, TrackierEnvironment, TrackierEvent } from '@awesome-cordova-plugins/trackier/ngx';
 
@@ -126,7 +127,6 @@ Also, you can the screenshot of example below:-
 Screenshot[2]
 
 <img width="1000" alt="Screenshot 2022-08-31 at 1 01 45 AM" src="https://user-images.githubusercontent.com/16884982/187526812-7eadaee0-8610-4e88-8f66-621d7adc8c34.png">
-
 
 In case you are using ionic native application:
 
@@ -211,8 +211,6 @@ export class Tab3Page {
   }
 
 }
-
-  
 
 ```
 Note:- Argument in Trackier event class is event Id.
